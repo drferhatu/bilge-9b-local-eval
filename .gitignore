@@ -1,0 +1,19 @@
+# Yalnızca beyaz listedeki dosyalar depoya girer (betikler ve README).
+/*
+!/.gitignore
+!/README.md
+!/scripts/
+/scripts/*
+!/scripts/ortak.py
+!/scripts/veri.py
+!/scripts/02_veri_topla.py
+!/scripts/03_hiz_bellek.py
+!/scripts/04_csm.py
+!/scripts/05_dil.py
+!/scripts/07_belirtecleyici.py
+!/scripts/08_agirlik_benzerligi.py
+!/scripts/09_ozet.py
+!/scripts/10_zincir.sh
+!/scripts/11_gemma.sh
+!/scripts/16_kaynak_dogrula.py
+!/scripts/17_makale_malzeme.py
