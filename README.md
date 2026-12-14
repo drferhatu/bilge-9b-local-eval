@@ -2,7 +2,7 @@
 
 This repository holds the scripts behind the paper
 
-> Ferhat Uçar and İslim Öcalan, "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B", preprint, December 2026.
+> Ferhat Uçar, İslim Öcalan, and Sercan Karakaş, "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B", preprint, December 2026.
 
 The study runs Bilge-9B-Base (TÜBİTAK BİLGEM) on one Apple M3 Max laptop with 64 GB of unified memory and compares it with two base models of the same size, Gemma-2-9b and Qwen3-8B-Base, under one fixed protocol. It covers ten multiple-choice tasks (9,071 items), 2,400 minimal pairs from TurBLiMP, two Turkish text corpora, tokenizer efficiency, 8-bit and 4-bit quantization, calibration, conformal prediction sets, and a comparison of the weights of Bilge-9B-Base and Qwen3-8B-Base.
 
