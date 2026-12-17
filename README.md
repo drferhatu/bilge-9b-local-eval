@@ -10,7 +10,7 @@ This is an independent evaluation. TÜBİTAK BİLGEM did not contribute to, revi
 
 ## What is in the repository
 
-Only the scripts are included. Model weights, benchmark files, our own question sets, and the per-item outputs are not part of the repository. The models and the public benchmarks can be downloaded from their original sources, which are listed below. The culture and proverb sets and the per-item outputs are available from the corresponding author on request.
+Only the scripts are included. Model weights, benchmark files, our own question sets, and the per-item outputs are not part of the repository. The models and the public benchmarks can be downloaded from their original sources, which are listed below. The culture and proverb sets and the per-item outputs are available on request (see Contact below).
 
 The scripts were written for one machine and one study. File names, variable names, and comments are in Turkish, and a short glossary is given at the end of this file.
 
