@@ -199,8 +199,17 @@ ok(24.6, 25.5, 29.4, 25.5); ok(55.6, 25.5, 60.4, 25.5); ok(89.6, 25, 94.4, 25)
 fig.savefig(FIG / "pipeline.pdf", bbox_inches="tight", pad_inches=0.03); plt.close(fig)
 print("yazildi figures")
 
+# ---- turetilmis sayilar (metinde kullanilir) ----
+for m in ("bilge", "gemma", "qwen"):
+    for ek in ("", "-4bit"):
+        DOK.append(f"words/s {m}{ek}: {D1[m + ek]['token_sn'] / dil[m]['bk']:.1f}  (= tok/s {D1[m + ek]['token_sn']:.1f} / tok/word {dil[m]['bk']:.2f})")
+    DOK.append(f"bpc fresh 4bit change {m}: {100 * (dil[m + '-4bit']['taze'] / dil[m]['taze'] - 1):+.1f}%")
+    for tr, en in (("arc_tr", "arc_en"), ("belebele_tr", "belebele_en")):
+        DOK.append(f"en->tr {tr} {m}: raw {S[(m, tr)]['ham'] - S[(m, en)]['ham']:+.1f} deb {S[(m, tr)]['kal'] - S[(m, en)]['kal']:+.1f}")
+
 # ---- refs.bib (yalnizca dogrulanmis kayitlar) ----
 V = json.loads((PAP / "refs_dogrulama.json").read_text()); bib = []
+YER = {"zheng": "ICLR 2024", "hu_frank": "Published at the 1st Conference on Language Modeling (COLM 2024)"}  # arXiv kaydindaki yazar notundan; asagida kayitla karsilastirilir
 KISA = {"gemma2": ["{Gemma Team}"], "qwen3": ["An Yang", "others"]}
 assert V["qwen3"]["arxiv"]["yazar"][0] == "An Yang" and "Gemma Team" in V["gemma2"]["arxiv"]["yazar"][0]
 def yz(liste): return " and ".join(liste)
@@ -210,6 +219,7 @@ for k, r in V.items():
     baslik = a["baslik"] if a else y["baslik"]
     if k in KISA: a = dict(a, yazar=KISA[k])  # cok uzun yazar listeleri: ilk yazar + others (ilk yazar arXiv kaydindan)
     if k == "sadinle": y = dict(y, yil=2019)  # Crossref: published-print 2019-01-02 (cilt 114, sayi 525); "issued" cevrimici tarihi (2018) verir
+    if k == "hu_frank": y = None  # Crossref kaydi COLM 2025 diyor, arXiv yorumu (yazarlar) COLM 2024: celiski oldugu icin arXiv surumu ve yazarlarin notu verilir
     if y and y.get("doi"):
         tur = "article" if y["tur"] == "journal-article" else "inproceedings"
         alan = [f"  author = {{{yz(y['yazar'])}}}", f"  title = {{{{{baslik}}}}}", ("  journal" if tur == "article" else "  booktitle") + f" = {{{y['yer']}}}", f"  year = {{{y['yil']}}}"]
@@ -219,7 +229,8 @@ for k, r in V.items():
     else:
         tur = "misc"
         alan = [f"  author = {{{yz(a['yazar'])}}}", f"  title = {{{{{baslik}}}}}", f"  year = {{{a['yil']}}}", f"  eprint = {{{a['id']}}}", "  archiveprefix = {arXiv}",
-                f"  primaryclass = {{{a['kategori']}}}", f"  note = {{arXiv:{a['id']}}}"]
+                f"  primaryclass = {{{a['kategori']}}}", f"  note = {{arXiv:{a['id']}" + (". " + YER[k] if k in YER else "") + "}"]
+        if k in YER: assert YER[k].split(" (")[0].replace("Published at the ", "") in (a.get("yorum") or "") or YER[k] in (a.get("yorum") or ""), (k, a.get("yorum"))
     bib.append("@" + tur + "{" + k + ",\n" + ",\n".join(alan) + "\n}")
 bib.append("@misc{bilge,\n  author = {{T\\\"UB\\.ITAK B\\.ILGEM}},\n  title = {{Bilge: open-weight Turkish language models}},\n  year = {2026},\n  howpublished = {\\url{https://www.bilge.gov.tr}},\n  note = {Model card and license of Bilge-9B-Base, accessed December 2026}\n}")
 bib.append("@misc{mlx,\n  author = {Hannun, Awni and Digani, Jagrit and Katharopoulos, Angelos and Collobert, Ronan},\n  title = {{MLX: Efficient and flexible machine learning on Apple silicon}},\n  year = {2023},\n  howpublished = {\\url{https://github.com/ml-explore}},\n  note = {Software}\n}")

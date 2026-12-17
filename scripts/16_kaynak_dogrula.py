@@ -26,6 +26,8 @@ ARXIV = {
     "turblimp": (None, "TurBLiMP: A Turkish Benchmark of Linguistic Minimal Pairs", None),
     "cetvel": (None, "Cetvel: A Unified Benchmark for Evaluating Language Understanding, Generation and Cultural Capacity of LLMs for Turkish", None),
     "pezeshkpour": (None, "Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions", "Pezeshkpour"),
+    "hu_levy": (None, "Prompting is not a substitute for probability measurements in large language models", "Hu"),
+    "hu_frank": (None, "Auxiliary task demands mask the capabilities of smaller language models", "Hu"),
     "angelopoulos": ("2107.07511", "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification", "Angelopoulos"),
 }
 DOI = {
@@ -56,6 +58,8 @@ def arxiv_oku(xml):
                     "baslik": " ".join(e.find("a:title", NS).text.split()),
                     "yazar": [a.find("a:name", NS).text for a in e.findall("a:author", NS)],
                     "yil": e.find("a:published", NS).text[:4],
+                    "ozet": " ".join(e.find("a:summary", NS).text.split()),
+                    "yorum": (" ".join(e.find("x:comment", NS).text.split()) if e.find("x:comment", NS) is not None else None),
                     "kategori": e.find("x:primary_category", NS).attrib["term"] if e.find("x:primary_category", NS) is not None else None,
                     "doi": (e.find("x:doi", NS).text if e.find("x:doi", NS) is not None else None),
                     "dergi": (e.find("x:journal_ref", NS).text if e.find("x:journal_ref", NS) is not None else None)})

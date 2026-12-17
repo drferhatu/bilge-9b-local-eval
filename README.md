@@ -101,7 +101,7 @@ Run one model process at a time. When two model processes overlapped on the 64 G
 
 ## Protocol in brief
 
-**Multiple-choice tasks:** Every model receives the same text: a one-sentence task header, five solved examples, the test question with lettered options, and the cue `Cevap:` (`Answer:` for the English tasks). We read the probability of each option letter at the next token and normalize over the options of the item. The predicted option is the letter with the highest probability. The five examples are fixed per task and are taken from the development split, or from the first five items when a task has no such split; these items are excluded from the test set. For TurkishMMLU the examples come from the development set of the same subject.
+**Multiple-choice tasks:** Every model receives the same text: a one-sentence task header, five solved examples, the test question with lettered options, and the cue `Cevap:` (`Answer:` for the English tasks). We read the probability of each option letter at the next token and normalize over the options of the item. The predicted option is the letter with the highest probability. The five examples are fixed per task and are never test items. The culture and proverb sets have five separate example items each. PIQA-TR and XCOPA-tr take their examples from the training and validation splits, and TurkishMMLU takes them from the development set of the same subject. For ARC, Belebele, and HellaSwag-TR, the first five items serve as examples and are excluded from the test set.
 
 **Letter bias:** We report raw accuracy and a corrected accuracy. For the corrected value, the probability of each letter is divided by the mean probability of that letter over the task before the prediction is made.
 
