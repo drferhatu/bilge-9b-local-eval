@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these scripts or the results, please cite the paper below."
+title: "Bilge-9B on a Single Laptop: evaluation scripts"
+type: software
+authors:
+  - family-names: "Öcalan"
+    given-names: "İslim"
+  - family-names: "Uçar"
+    given-names: "Ferhat"
+  - family-names: "Karakaş"
+    given-names: "Sercan"
+repository-code: "https://github.com/drferhatu/bilge-9b-local-eval"
+preferred-citation:
+  type: article
+  title: "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B"
+  authors:
+    - family-names: "Öcalan"
+      given-names: "İslim"
+    - family-names: "Uçar"
+      given-names: "Ferhat"
+    - family-names: "Karakaş"
+      given-names: "Sercan"
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.28947"
+  doi: "10.48550/arXiv.2612.28947"
+  url: "https://arxiv.org/abs/2612.28947"

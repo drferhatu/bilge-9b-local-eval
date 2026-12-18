@@ -2,7 +2,9 @@
 
 This repository holds the scripts behind the paper
 
-> İslim Öcalan, Ferhat Uçar, and Sercan Karakaş, "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B", preprint, December 2026.
+> İslim Öcalan, Ferhat Uçar, and Sercan Karakaş, "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B", arXiv:2612.28947, 2026.
+
+Paper: [abstract](https://arxiv.org/abs/2612.28947) · [PDF](https://arxiv.org/pdf/2612.28947) · [HTML](https://arxiv.org/html/2612.28947v1)
 
 The study runs Bilge-9B-Base (TÜBİTAK BİLGEM) on one Apple M3 Max laptop with 64 GB of unified memory and compares it with two base models of the same size, Gemma-2-9b and Qwen3-8B-Base, under one fixed protocol. It covers ten multiple-choice tasks (9,071 items), 2,400 minimal pairs from TurBLiMP, two Turkish text corpora, tokenizer efficiency, 8-bit and 4-bit quantization, calibration, conformal prediction sets, and a comparison of the weights of Bilge-9B-Base and Qwen3-8B-Base.
 
@@ -136,6 +138,23 @@ Run one model process at a time. When two model processes overlapped on the 64 G
 | `kaynak_dogrula` | reference check |
 | `makale_malzeme` | paper material |
 | `atla` | skip |
+
+## Citation
+
+If you use these scripts or the results, please cite the paper:
+
+```bibtex
+@misc{ocalan2026bilge,
+  title         = {Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B},
+  author        = {{\"O}calan, {\.I}slim and U{\c{c}}ar, Ferhat and Karaka{\c{s}}, Sercan},
+  year          = {2026},
+  eprint        = {2612.28947},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  doi           = {10.48550/arXiv.2612.28947},
+  url           = {https://arxiv.org/abs/2612.28947}
+}
+```
 
 ## Contact
 
